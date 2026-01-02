@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Demo – Condition & Loops</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: white;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            width: 400px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        button {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        #output {
+            background: #f3f4f6;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            min-height: 120px;
+            text-align: left;
+            font-size: 15px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>JS Conditional & Loop Demo</h2>
+
+    <button onclick="checkNumber()">Check Number (if-else)</button>
+    <button onclick="runForLoop()">For Loop</button>
+    <button onclick="runWhileLoop()">While Loop</button>
+    <button onclick="runDoWhileLoop()">Do-While Loop</button>
+
+    <div id="output"></div>
+</div>
+
+
+<script>
+
+    
+    function checkNumber() {
+        let num = parseInt(prompt("Enter a number:"));
+        let msg = "";
+
+        if (num > 0) msg = num + " is Positive";
+        else if (num < 0) msg = num + " is Negative";
+        else msg = "Number is Zero";
+
+        document.getElementById("output").innerText = msg;
+    }
+
+    
+    function runForLoop() {
+        let result = "For Loop (1 to 5):\n";
+        for (let i = 1; i <= 5; i++) {
+            result += i + "\n";
+        }
+        document.getElementById("output").innerText = result;
+    }
+
+    function runWhileLoop() {
+        let result = "While Loop (5 to 1):\n";
+        let i = 5;
+        while (i >= 1) {
+            result += i + "\n";
+            i--;
+        }
+        document.getElementById("output").innerText = result;
+    }
+
+    
+    function runDoWhileLoop() {
+        let result = "Do-While Loop (1 to 5):\n";
+        let i = 1;
+        do {
+            result += i + "\n";
+            i++;
+        } while (i <= 5);
+
+        document.getElementById("output").innerText = result;
+    }
+
+</script>
+<div>
+     <footer>
+        <hr>
+        <p align="center">Designed by <b></b> | &copy; 2025 CSS Demo</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

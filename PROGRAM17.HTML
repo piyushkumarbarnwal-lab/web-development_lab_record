@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Listener Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef1f5;
+            padding: 30px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        .box {
+            margin-top: 20px;
+            padding: 30px;
+            background-color: #ffffff;
+            border: 2px solid #333;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        .hovered {
+            background-color: #3498db;
+            color: white;
+            transform: scale(1.05);
+        }
+        .key-active {
+            background-color: #2ecc71;
+            color: white;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1abc9c;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Mouse & Keyboard Event Listener Example</h2>
+
+    <button id="enableBtn">Enable Events</button>
+    <button id="disableBtn">Disable Events</button>
+
+    <div class="box" id="eventBox">
+        Hover with mouse or press any key
+    </div>
+
+    <script>
+        const box = document.getElementById("eventBox");
+        const enableBtn = document.getElementById("enableBtn");
+        const disableBtn = document.getElementById("disableBtn");
+
+        function mouseEnterHandler() {
+            box.classList.add("hovered");
+        }
+
+        function mouseLeaveHandler() {
+            box.classList.remove("hovered");
+        }
+
+        function keyDownHandler() {
+            box.classList.add("key-active");
+            box.innerHTML = "Key Pressed";
+        }
+
+        function keyUpHandler() {
+            box.classList.remove("key-active");
+            box.innerHTML = "Hover with mouse or press any key";
+        }
+
+        function enableEvents() {
+            box.addEventListener("mouseenter", mouseEnterHandler);
+            box.addEventListener("mouseleave", mouseLeaveHandler);
+            document.addEventListener("keydown", keyDownHandler);
+            document.addEventListener("keyup", keyUpHandler);
+        }
+
+        function disableEvents() {
+            box.removeEventListener("mouseenter", mouseEnterHandler);
+            box.removeEventListener("mouseleave", mouseLeaveHandler);
+            document.removeEventListener("keydown", keyDownHandler);
+            document.removeEventListener("keyup", keyUpHandler);
+        }
+
+        enableBtn.addEventListener("click", enableEvents);
+        disableBtn.addEventListener("click", disableEvents);
+    </script>
+    <DIV>
+         <footer>
+        <hr>
+        <p align="center">Designed by <b></b> | &copy; 2025 CSS Demo</p>
+    </footer>
+
+    </DIV>
+
+</body>
+</html>

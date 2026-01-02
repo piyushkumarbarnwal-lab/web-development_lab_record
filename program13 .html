@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Functions & Scope Demo</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: #ffffff;
+        width: 450px;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        animation: pop 0.5s ease;
+        text-align: center;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+        font-size: 26px;
+        margin-bottom: 20px;
+        color: #333;
+        font-weight: 700;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 10px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        color: white;
+        background: linear-gradient(135deg, #ff512f, #dd2476);
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #dd2476, #ff512f);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    #output {
+        margin-top: 20px;
+        background: #f7f7f7;
+        padding: 18px;
+        border-radius: 12px;
+        min-height: 150px;
+        text-align: left;
+        font-size: 15px;
+        line-height: 22px;
+        white-space: pre-wrap;
+        border-left: 5px solid #2575fc;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Functions & Scope in JavaScript</h2>
+
+    <button onclick="demoFunctions()"> User-Defined Functions Demo</button>
+    <button onclick="demoScope()"> var, let & const Scope Demo</button>
+
+    <div id="output"></div>
+</div>
+
+
+<script>
+
+
+
+function greet(name) {
+    return "Hello, " + name + "! Welcome! ";
+}
+
+
+function multiply(a, b) {
+    return "Multiplication Result: " + (a * b);
+}
+
+function demoFunctions() {
+    let out = " USER-DEFINED FUNCTIONS:\n\n";
+    out += greet("Piyush") + "\n";
+    out += multiply(7, 8) + "\n";
+
+    document.getElementById("output").innerText = out;
+}
+
+
+
+
+function demoScope() {
+    let result = " SCOPE DEMONSTRATION:\n\n";
+
+    if (true) {
+        var a = "var → Function/Global Scope";
+        let b = "let → Block Scope";
+        const c = "const → Block Scope (Cannot Change)";
+    }
+
+    result += a + "\n";
+
+    try {
+        result += b + "\n";
+    } catch {
+        result += "let is NOT accessible outside block\n";
+    }
+
+    try {
+        result += c + "\n";
+    } catch {
+        result += "const is NOT accessible outside block\n";
+    }
+
+    
+    result += "\n Redeclaration Test:\n";
+    var x = 10;
+    var x = 20; 
+    result += "var x redeclared → OK (new value: 20)\n";
+
+    let y = 30;
+    try {
+        let y = 40; 
+    } catch {
+        result += "let y redeclaration → ERROR \n";
+    }
+
+    const z = 50;
+    try {
+        z = 60;
+    } catch {
+        result += "const z cannot be changed \n";
+    }
+
+    result += "\nFinal Values:\n";
+    result += "var x = 20\nlet y = 30\nconst z = 50";
+
+    document.getElementById("output").innerText = result;
+}
+</script>
+<DIV>
+    
+     <footer>
+        <hr>
+        <p align="center">Designed by <b></b> | &copy; 2025 CSS Demo</p>
+    </footer>
+
+    
+</DIV>
+
+</body>
+</html>

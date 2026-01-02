@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create & Manipulate Elements</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        #container {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 2px solid #333;
+            border-radius: 8px;
+        }
+        .item {
+            padding: 10px;
+            margin-top: 8px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 15px;
+            margin-right: 10px;
+            padding: 10px 20px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1abc9c;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Create, Append, Modify & Remove Elements</h2>
+
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="modifyItem()">Modify First Item</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+
+    <div id="container"></div>
+
+    <script>
+        const container = document.getElementById("container");
+        let count = 1;
+
+        function addItem() {
+            const div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML = "Item " + count;
+            container.appendChild(div);
+            count++;
+        }
+
+        function modifyItem() {
+            if (container.firstChild) {
+                container.firstChild.innerHTML = "Modified Item";
+                container.firstChild.style.backgroundColor = "#f39c12";
+            }
+        }
+
+        function removeItem() {
+            if (container.lastChild) {
+                container.removeChild(container.lastChild);
+                count--;
+            }
+        }
+    </script>
+    <DIV>
+         <footer>
+        <hr>
+        <p align="center">Designed by <b></b> | &copy; 2025 CSS Demo</p>
+    </footer>
+
+    </DIV>
+
+</body>
+</html>

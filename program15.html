@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Demo</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #eef2f7;
+            padding: 30px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .section {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .info {
+            font-size: 18px;
+            color: #27ae60;
+        }
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        ul {
+            margin-top: 10px;
+        }
+        li {
+            padding: 5px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1abc9c;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="mainTitle">DOM Manipulation Example</h1>
+
+    <div class="section">
+        <p class="info">This text will be changed</p>
+        <p class="info">Another paragraph</p>
+    </div>
+
+    <div class="section" id="contentBox">
+        <span class="highlight">Initial Content</span>
+        <ul>
+            <li>Item One</li>
+            <li>Item Two</li>
+        </ul>
+    </div>
+
+    <button onclick="updateDOM()">Update Content</button>
+
+    <script>
+        function updateDOM() {
+            document.getElementById("mainTitle").innerHTML = "Updated DOM Manipulation Example";
+            document.querySelector(".info").innerHTML = "Paragraph updated using querySelector";
+            document.getElementById("contentBox").innerHTML =
+                "<span class='highlight'>New Dynamic Content</span>" +
+                "<ul>" +
+                "<li>Item A</li>" +
+                "<li>Item B</li>" +
+                "<li>Item C</li>" +
+                "</ul>";
+        }
+    </script>
+    <DIV>
+         <footer>
+        <hr>
+        <p align="center">Designed by <b></b> | &copy; 2025 CSS Demo</p>
+    </footer>
+
+    </DIV>
+
+</body>
+</html>

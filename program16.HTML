@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show Hide & Toggle Class</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f3f7;
+            padding: 30px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        .box {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 2px solid #333;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .hidden {
+            display: none;
+        }
+        .active {
+            background-color: #1abc9c;
+            color: white;
+            border-color: #16a085;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Show / Hide & Toggle Class Demo</h2>
+
+    <button onclick="toggleBox()">Toggle Box</button>
+    <button onclick="toggleStyle()">Toggle Style</button>
+
+    <div class="box" id="myBox">
+        This content can be shown or hidden.
+    </div>
+
+    <script>
+        function toggleBox() {
+            document.getElementById("myBox").classList.toggle("hidden");
+        }
+
+        function toggleStyle() {
+            document.getElementById("myBox").classList.toggle("active");
+        }
+    </script>
+    <DIV>
+       <footer>
+        <hr>
+        <p align="center">Designed by <b></b> | &copy; 2025 CSS Demo</p>
+    </footer>
+
+    </DIV>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Validation using JavaScript Events</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: linear-gradient(135deg, #4f46e5, #3b82f6);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .form-box {
+        background: white;
+        width: 380px;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    .form-box h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-top: -8px;
+        margin-bottom: 8px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #3b82f6;
+        color: white;
+        border: none;
+        font-size: 17px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #1e40af;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm(event)">
+
+        <label>Name</label>
+        <input type="text" id="name" oninput="clearError('nameError')">
+        <div id="nameError" class="error"></div>
+
+        <label>Email</label>
+        <input type="text" id="email" oninput="clearError('emailError')">
+        <div id="emailError" class="error"></div>
+
+        <label>Password</label>
+        <input type="password" id="password" oninput="clearError('passError')">
+        <div id="passError" class="error"></div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+
+
+<script>
+
+
+function clearError(id) {
+    document.getElementById(id).innerText = "";
+}
+
+
+function validateForm(event) {
+    event.preventDefault(); 
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("password").value.trim();
+
+    let valid = true;
+
+    
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        valid = false;
+    }
+
+    
+    if (email === "" || !email.includes("@") || !email.includes(".")) {
+        document.getElementById("emailError").innerText = "Enter a valid email";
+        valid = false;
+    }
+
+    
+    if (pass.length < 6) {
+        document.getElementById("passError").innerText = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    
+    if (valid) {
+        alert("Form submitted successfully! 🎉");
+        return true;
+    } else {
+        alert("Please correct the errors!");
+        return false;
+    }
+}
+
+</script>
+<DIV>
+     <footer>
+        <hr>
+        <p align="center">Designed by <b></b> | &copy; 2025 CSS Demo</p>
+    </footer>
+
+</DIV>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Admission Form</title>
+</head>
+<body>
+
+    <h1 align="center">College Admission Form</h1>
+    <hr>
+
+    <form action="#" method="post">
+
+        <h2>Personal Details</h2>
+
+        <label for="fname"><b>First Name:</b></label>
+        <input type="text" id="fname" name="fname" placeholder="Enter your first name" required><br><br>
+
+        <label for="lname"><b>Last Name:</b></label>
+        <input type="text" id="lname" name="lname" placeholder="Enter your last name" required><br><br>
+
+        <label for="dob"><b>Date of Birth:</b></label>
+        <input type="date" id="dob" name="dob" required><br><br>
+
+        <b>Gender:</b><br>
+        <input type="radio" id="male" name="gender" value="Male">
+        <label for="male">Male</label><br>
+        <input type="radio" id="female" name="gender" value="Female">
+        <label for="female">Female</label><br>
+        <input type="radio" id="other" name="gender" value="Other">
+        <label for="other">Other</label><br><br>
+
+        <label for="email"><b>Email ID:</b></label>
+        <input type="email" id="email" name="email" placeholder="example@gmail.com" required><br><br>
+
+        <label for="phone"><b>Mobile Number:</b></label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required><br><br>
+
+        <hr>
+
+        <h2>Address Details</h2>
+
+        <label for="address"><b>Address:</b></label><br>
+        <textarea id="address" name="address" rows="3" cols="40" placeholder="Enter your full address"></textarea><br><br>
+
+        <label for="city"><b>City:</b></label>
+        <input type="text" id="city" name="city"><br><br>
+
+        <label for="state"><b>State:</b></label>
+        <input type="text" id="state" name="state"><br><br>
+
+        <label for="pincode"><b>Pincode:</b></label>
+        <input type="text" id="pincode" name="pincode"><br><br>
+
+        <hr>
+
+        <h2>Course Details</h2>
+
+        <label for="course"><b>Select Course:</b></label><br>
+        <select id="course" name="course" required>
+            <option value="">-- Select Your Course --</option>
+            <option value="BCA">Bachelor of Computer Applications (BCA)</option>
+            <option value="BSc">Bachelor of Science (B.Sc)</option>
+            <option value="BA">Bachelor of Arts (B.A)</option>
+            <option value="BCom">Bachelor of Commerce (B.Com)</option>
+            <option value="BTech">Bachelor of Technology (B.Tech)</option>
+        </select><br><br>
+
+        <b>Subjects Interested In:</b><br>
+        <input type="checkbox" id="maths" name="subjects" value="Maths">
+        <label for="maths">Mathematics</label><br>
+        <input type="checkbox" id="cs" name="subjects" value="Computer Science">
+        <label for="cs">Computer Science</label><br>
+        <input type="checkbox" id="eng" name="subjects" value="English">
+        <label for="eng">English</label><br>
+        <input type="checkbox" id="eco" name="subjects" value="Economics">
+        <label for="eco">Economics</label><br><br>
+
+        <hr>
+
+        <h2>Declaration</h2>
+        <p>
+            <input type="checkbox" id="declare" required>
+            <label for="declare">
+                I hereby declare that all the information provided above is true to the best of my knowledge.
+            </label>
+        </p>
+
+        <hr>
+
+        <div align="center">
+            <input type="submit" value="Submit Form">
+            <input type="reset" value="Reset Form">
+        </div>
+
+    </form>
+
+    <hr>
+    <p align="center"><b>Thank you for applying for admission to our college! </b></p>
+ <footer>
+        <hr>
+        <p align="center">Designed by | &copy; 2025 CSS Demo</p>
+    </footer>
+
+</body>
+</html>
